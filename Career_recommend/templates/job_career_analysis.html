@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job / Career Analysis</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-4">
+
+    <!-- Header + Back Button -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>💼 Job / Career Analysis</h4>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary btn-sm">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Test Status Cards -->
+    <div class="row g-3">
+
+        <div class="col-md-4">
+            <div class="card p-3 shadow-sm">
+                <h6>Puzzle Test</h6>
+                {% if puzzle %}
+                    <span class="badge bg-success w-100 text-center">Completed</span>
+                {% else %}
+                    <a href="{{ url_for('test_puzzle') }}" class="btn btn-outline-primary btn-sm w-100">
+                        Start Test
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-3 shadow-sm">
+                <h6>Placement Test</h6>
+                {% if placement %}
+                    <span class="badge bg-success w-100 text-center">Completed</span>
+                {% else %}
+                    <a href="{{ url_for('test_placement') }}" class="btn btn-outline-primary btn-sm w-100">
+                        Start Test
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+
+        <div class="card p-4 mt-4 shadow-sm">
+
+            <form method="POST" action="{{ url_for('generate_job_suggestion') }}">
+
+                <label class="form-label fw-bold">Enter CGPA</label>
+
+                <div class="d-flex gap-2">
+                    <input type="number"
+                        step="0.01"
+                        name="cgpa"
+                        class="form-control"
+                        placeholder="Example: 8.25"
+                        required>
+
+                    {% if puzzle is not none and placement is not none %}
+                        <button class="btn btn-success">
+                            🚀 Generate Job Role / Career Suggestions
+                        </button>
+                    {% endif %}
+                </div>
+
+                {% if puzzle is none or placement is none %}
+                    <div class="alert alert-warning mt-3 text-center">
+                        Complete all tests to generate suggestions.
+                    </div>
+                {% endif %}
+
+            </form>
+        </div>
+
+        {% if job_suggestion %}
+        <div class="card mt-3 shadow border-success">
+            <div class="card-body">
+                <h5 class="text-success">🎯 Job / Career Suggestion</h5>
+
+                <p><strong>Suggested Career:</strong> {{ job_suggestion.career }}</p>
+
+                <p class="text-muted">{{ job_suggestion.message }}</p>
+
+                {% for c in job_suggestion.companies %}
+                    <div class="border rounded p-2 mb-2">
+                        <strong>{{ c.name }}</strong><br>
+                        Package: {{ c.package }}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

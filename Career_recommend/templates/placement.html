@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Placement Test</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-4">
+    <h3 class="mb-3">🏢 Placement Test – Company Level (MCQ)</h3>
+
+    <form method="POST" action="{{ url_for('submit_placement') }}">
+
+        <!-- Q1 -->
+        <div class="mb-3">
+            <label>1. A company has 120 employees. 25% are in IT. How many IT employees?</label>
+            <div class="form-check"><input type="radio" name="p1" value="25" required> 25</div>
+            <div class="form-check"><input type="radio" name="p1" value="30"> 30</div>
+            <div class="form-check"><input type="radio" name="p1" value="40"> 40</div>
+            <div class="form-check"><input type="radio" name="p1" value="50"> 50</div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="mb-3">
+            <label>2. If a product costs $250 and the discount is 12%, what is the final price?</label>
+            <div class="form-check"><input type="radio" name="p2" value="220" required> 220</div>
+            <div class="form-check"><input type="radio" name="p2" value="225"> 225</div>
+            <div class="form-check"><input type="radio" name="p2" value="230"> 230</div>
+            <div class="form-check"><input type="radio" name="p2" value="240"> 240</div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="mb-3">
+            <label>3. Convert 1500 minutes into hours.</label>
+            <div class="form-check"><input type="radio" name="p3" value="20" required> 20</div>
+            <div class="form-check"><input type="radio" name="p3" value="25"> 25</div>
+            <div class="form-check"><input type="radio" name="p3" value="30"> 30</div>
+            <div class="form-check"><input type="radio" name="p3" value="15"> 15</div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="mb-3">
+            <label>4. A train travels 120 km in 2 hours. What is its speed?</label>
+            <div class="form-check"><input type="radio" name="p4" value="40" required> 40 km/h</div>
+            <div class="form-check"><input type="radio" name="p4" value="50"> 50 km/h</div>
+            <div class="form-check"><input type="radio" name="p4" value="60"> 60 km/h</div>
+            <div class="form-check"><input type="radio" name="p4" value="80"> 80 km/h</div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="mb-3">
+            <label>5. A project finishes 5 days earlier than scheduled. Actual time = 25 days. Original schedule?</label>
+            <div class="form-check"><input type="radio" name="p5" value="20" required> 20 days</div>
+            <div class="form-check"><input type="radio" name="p5" value="25"> 25 days</div>
+            <div class="form-check"><input type="radio" name="p5" value="30"> 30 days</div>
+            <div class="form-check"><input type="radio" name="p5" value="35"> 35 days</div>
+        </div>
+
+        <button class="btn btn-success w-100">Submit Placement Test</button>
+    </form>
+</div>
+
+</body>
+</html>

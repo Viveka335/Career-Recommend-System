@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Skill Test</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container col-md-8 mt-4">
+
+    <h3 class="text-center mb-3">
+        Maths + Logical Reasoning Test (12th Standard Level)
+    </h3>
+
+    <!-- 🔔 Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <!-- ================= MATH QUESTIONS ================= -->
+        <h4>Maths Questions ({{ math_questions|length }})</h4>
+        <hr>
+
+        {% for q in math_questions %}
+        {% set q_index = loop.index %}
+        <div class="mb-4">
+            <strong>Q{{ q_index }}. {{ q.question }}</strong>
+
+            {% for opt in q.options %}
+            <div class="form-check mt-1">
+                <input
+                    type="radio"
+                    class="form-check-input"
+                    name="math_{{ q_index }}"
+                    value="{{ opt }}"
+                    required
+                >
+                <label class="form-check-label">
+                    {{ opt }}
+                </label>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+
+        <!-- ================= LOGIC QUESTIONS ================= -->
+        <h4 class="mt-4">
+            Logical ({{ logic_questions|length }})
+        </h4>
+        <hr>
+
+        {% for q in logic_questions %}
+        {% set q_index = loop.index %}
+        <div class="mb-4">
+            <strong>Q{{ q_index }}. {{ q.question }}</strong>
+
+            {% for opt in q.options %}
+            <div class="form-check mt-1">
+                <input
+                    type="radio"
+                    class="form-check-input"
+                    name="logic_{{ q_index }}"
+                    value="{{ opt }}"
+                    required
+                >
+                <label class="form-check-label">
+                    {{ opt }}
+                </label>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+
+        <!-- ================= SUBMIT ================= -->
+        <button class="btn btn-primary w-100 mt-4">
+            Submit Test
+        </button>
+
+    </form>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

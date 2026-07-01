@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<!-- 🔔 FLASH MESSAGES -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+  {% for category, message in messages %}
+    <div class="alert alert-{{ category }} alert-dismissible fade show">
+      {{ message }}
+      <button class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+{% endwith %}
+
+<div class="container mt-4">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between">
+        <h3>Welcome, {{ user.name }}</h3>
+        <div>
+            <a href="{{ url_for('profile') }}" class="btn btn-outline-primary">Profile</a>
+            <a href="{{ url_for('logout') }}" class="btn btn-danger">Logout</a>
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- 🔹 Row 1: Action Cards -->
+    <div class="row g-3 mt-3">
+        <div class="col-md-4">
+            <div class="card p-3 shadow">
+                <h5>📄 Document Upload</h5>
+                <p>Upload 10th & 12th marksheets</p>
+                <a href="{{ url_for('upload_document') }}" class="btn btn-primary">Open</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-3 shadow">
+                <h5>🧠 Skill Test</h5>
+                <p>Math & Logical Reasoning</p>
+                <a href="{{ url_for('test_skill') }}" class="btn btn-primary">Open</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-3 shadow">
+                <h5>🎨 Creativity / Projects</h5>
+                <p>Upload your creative project</p>
+                <a href="{{ url_for('upload_project') }}" class="btn btn-primary">Open</a>
+            </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- 🔹 Row 2: Suggestions -->
+    <div class="row g-3 mt-3">
+
+        <!-- 🎓 College Suggestion -->
+        <div class="col-md-4">
+    <div class="card p-3 shadow">
+        <h5>🎓 College Suggestions</h5>
+
+        {% if has_10th and has_12th and has_skill %}
+            <form method="POST" action="{{ url_for('generate_college_suggestion') }}">
+                <button class="btn btn-success w-100 mb-2">
+                    Generate College Suggestion
+                </button>
+            </form>
+        {% else %}
+            <div class="alert alert-warning">
+                <strong>Complete the following to unlock:</strong>
+                <ul class="mb-0">
+                    {% if not has_10th %}<li>Upload 10th marksheet</li>{% endif %}
+                    {% if not has_12th %}<li>Upload 12th marksheet</li>{% endif %}
+                    {% if not has_skill %}<li>Complete Skill Test</li>{% endif %}
+                </ul>
+            </div>
+        {% endif %}
+
+        {% if college_suggestion %}
+
+            <!-- ✅ DEGREE DISPLAY (ADD THIS) -->
+            {% if college_suggestion.degree %}
+                <div class="alert alert-info mt-2">
+                    <strong>🎯 Suggested Degree:</strong><br>
+                    {{ college_suggestion.degree }}
+                </div>
+            {% endif %}
+
+            <p class="text-muted">{{ college_suggestion.message }}</p>
+
+            {% for c in college_suggestion.colleges %}
+                <div class="card mb-2">
+                    <div class="card-body">
+                        <h6>{{ c.name }}</h6>
+                        <p>{{ c.address }}</p>
+                        {% if c.map_url %}
+                            <a href="{{ c.map_url }}" target="_blank">
+                                📍 View on Map
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+
+        {% else %}
+            <p class="text-muted">No college suggestions yet.</p>
+        {% endif %}
+    </div>
+</div>
+
+
+        <!-- 💼 Job Role / Career Suggestions -->
+        <div class="col-md-4">
+            <div class="card p-3 shadow">
+                <h5>💼 Job Role / Career Suggestions</h5>
+
+                <p class="text-muted">
+                    Analyze your aptitude, puzzle & placement performance and generate
+                    personalized job & career suggestions.
+                </p>
+
+                <a href="{{ url_for('job_career_analysis') }}" class="btn btn-success w-100">
+                    Go to Job / Career Analysis
+                </a>
+            </div>
+        </div>
+
+
+
+        <!-- 💼 Placement Offers -->
+        <div class="col-md-4">
+            <div class="card p-3 shadow">
+                <h5>🏢 Placement Offers</h5>
+                <form method="POST" action="{{ url_for('generate_placement_offers') }}">
+                    <button class="btn btn-primary w-100 mb-2">
+                        Generate Offers
+                    </button>
+                </form>
+                <a href="{{ url_for('placement_offers') }}" class="btn btn-warning w-100">
+                    View Offers
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 🔹 Feedback -->
+    <div class="row g-3 mt-4">
+        <div class="col-md-4">
+            <div class="card p-3 shadow">
+                <h5>📝 Feedback</h5>
+                <form method="POST" action="{{ url_for('feedback') }}">
+                    <textarea class="form-control mb-2" name="feedback"
+                              rows="4" placeholder="Write your feedback..." required></textarea>
+                    <button class="btn btn-success w-100">Submit Feedback</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Aptitude Test</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-4">
+    <h3 class="mb-3">🧠 Aptitude Test</h3>
+    <form method="POST" action="{{ url_for('submit_aptitude') }}">
+
+        <!-- Question 1 -->
+        <div class="mb-3">
+            <label>1. A train running at the speed of 60 km/hr crosses a pole in 9 seconds. What is the length of the train?</label>
+
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="p1" value="150" required>
+                <label class="form-check-label">150 metres</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="p1" value="120">
+                <label class="form-check-label">120 metres</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="p1" value="180">
+                <label class="form-check-label">180 metres</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="p1" value="324">
+                <label class="form-check-label">324 metres</label>
+            </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="mb-3">
+            <label>2. The angle of elevation of a ladder leaning against a wall is 60° and the foot of the ladder is 4.6 m away from the wall. The length of the ladder is:</label>
+
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="p2" value="9.2" required>
+                <label class="form-check-label">9.2 m</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="p2" value="7.8">
+                <label class="form-check-label">7.8 m</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="p2" value="4.6">
+                <label class="form-check-label">4.6 m</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="p2" value="2.3">
+                <label class="form-check-label">2.3 m</label>
+            </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="mb-3">
+            <label>3. A person crosses a 600 m long street in 5 minutes. What is his speed in km per hour?</label>
+
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="p3" value="7.2" required>
+                <label class="form-check-label">7.2 km/hr</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="p3" value="3.6">
+                <label class="form-check-label">3.6 km/hr</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="p3" value="8.4">
+                <label class="form-check-label">8.4 km/hr</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="p3" value="10">
+                <label class="form-check-label">10 km/hr</label>
+            </div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="mb-3">
+            <label>4. A, B and C can do a piece of work in 20, 30 and 60 days respectively. In how many days can A do the work if he is assisted by B and C on every third day?</label>
+
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="p4" value="15" required>
+                <label class="form-check-label">15 days</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="p4" value="12">
+                <label class="form-check-label">12 days</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="p4" value="16">
+                <label class="form-check-label">16 days</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="p4" value="18">
+                <label class="form-check-label">18 days</label>
+            </div>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="mb-3">
+            <label>5. The cost price of 20 articles is the same as the selling price of x articles. If the profit is 25%, then x = ?</label>
+
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="p5" value="16" required>
+                <label class="form-check-label">16</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="p5" value="15">
+                <label class="form-check-label">15</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="p5" value="18">
+                <label class="form-check-label">18</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="p5" value="25">
+                <label class="form-check-label">25</label>
+            </div>
+        </div>
+
+        <button class="btn btn-success w-100">Submit Aptitude Test</button>
+    </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
