@@ -27,7 +27,7 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 ALLOWED_EXT = {"pdf", "png", "jpg", "jpeg", "zip", "docx"}
 
 # Your existing URI (kept as provided). Make sure this is correct & safe.
-MONGO_URI = os.getenv("MONGO_URI", "mongodb+srv://root:Vishnu337@cluster-1.npfnnmp.mongodb.net/")
+MONGO_URI = os.getenv("MONGO_URI", "mongodb+srv://root:vivi835@cluster-1.npfnnmp.mongodb.net/")
 DB_NAME = os.getenv("DB_NAME", "career_db")
 SECRET_KEY = os.getenv("SECRET_KEY", "devsecret")
 
